@@ -36,7 +36,7 @@ Sustainable biomass production is essential for the EU Green Deal and the Europe
 
 ## Tools
 
-Python (Recommended Python version: 3.11+), Jupyter Notebook, pandas, NumPy, matplotlib, seaborn
+Python (3.11 or newer), Jupyter Notebook, pandas, NumPy, statsmodels, matplotlib, seaborn, pytest
 
 ## How to Reproduce
 
@@ -47,7 +47,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Then run the notebooks in order (01 to 04).
+Then run the notebooks in order (01 to 04). The command `pytest` runs the tests.
 
 ## Project Structure
 
@@ -64,6 +64,14 @@ eu-crop-yield-analysis/
 │   ├── 02_yield_trends.ipynb
 │   ├── 03_yield_efficiency.ipynb
 │   └── 04_north_south_gap.ipynb
+├── src/
+│   └── eu_crop_yields/
+│       ├── config.py      # paths, countries, crops, and colours
+│       ├── data.py        # selection, gap filling, and annual yield
+│       └── analysis.py    # regional yields, changes, and trends
+├── tests/
+│   ├── test_data.py
+│   └── test_analysis.py
 ├── figures/
 │   ├── grapes_yield_evolution.png
 │   ├── maize_corn_yield_evolution.png
@@ -73,6 +81,7 @@ eu-crop-yield-analysis/
 │   └── north_south_yield_gap.png
 ├── README.md
 ├── LICENSE
+├── pyproject.toml
 └── requirements.txt
 ```
 
