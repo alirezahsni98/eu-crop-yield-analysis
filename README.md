@@ -2,7 +2,7 @@
 
 A data-driven assessment of agricultural sustainability in the EU using FAOSTAT data (1995-2024).
 
-![Yield Trend Example](figures/north_south_yield_gap.png)
+![North-South yield gap of four crops from 1995 to 2024](figures/north_south_yield_gap.png)
 
 ## Motivation
 
@@ -16,23 +16,40 @@ Sustainable biomass production is essential for the EU Green Deal and the Europe
 
 ## Key Findings
 
-- **Convergence in grapes:** The Southern producers have closed the yield gap with the North.
-- **Widening Southern lead in maize:** The Southern producers were already slightly ahead in 1995-1999 (by approximately 0.3 t/ha on average), and their lead has grown to approximately 1.6 t/ha in 2015-2024. Spain has exceeded the Northern average in every year since 1996.
-- **Persistent divergence in sugar beet and wheat:** The Northern yields remain considerably higher, and the gap is structural rather than narrowing.
-  
-**Efficiency gains differ across crops:**
+### North-South yield gap
 
-- **Grapes:** Spain, Portugal, and Italy improved yields while simultaneously reducing harvested area.
-- **Maize:** Spain and Portugal increased yields while reducing harvested area. Italy and France also reduced their harvested area, but their yield improvements were relatively modest.
-- **Sugar beet:** All countries, except Portugal, achieved higher yields alongside reductions in harvested area. Portugal was excluded from this comparison due to missing values from 2017 onward.
-- **Wheat:** Italy and Portugal increased yields while reducing harvested area. Spain also recorded a substantial yield increase; however, the reduction in harvested area was minimal.
-  
+The gap is the yield of the North (Germany, France, the Netherlands) minus the yield of the South (Italy, Spain, Portugal). A positive value means that the North leads.
+
+| Crop | Gap 1995-1999 (t/ha) | Gap 2015-2024 (t/ha) | Trend per decade (t/ha, 95% interval) |
+|---|---|---|---|
+| Grapes | +2.4 | -0.1 | -1.1 (-1.4 to -0.8) |
+| Maize | -0.3 | -1.6 | -0.6 (-0.9 to -0.3) |
+| Wheat | +4.4 | +3.5 | -0.3 (-0.5 to -0.2) |
+| Sugar beet | +10.6 | +6.9 | -1.8 (-4.1 to +0.4) |
+
+- **Grapes:** The Southern producers have closed the gap. More than a third of the change comes from falling yields in the North.
+- **Maize:** The Southern producers have extended their lead. Spain has exceeded the Northern average in every year since 1996.
+- **Wheat:** The Northern yields remain considerably higher, but the gap has narrowed slowly.
+- **Sugar beet:** The Northern yields remain higher. The gap varies too much from year to year to show a clear trend.
+
+### Higher yields on less land
+
+![Change in yield and harvested area by crop and country](figures/yield_vs_area_change_by_crop.png)
+
+A case is one crop in one country. In 15 of 23 cases, the yield rose while the harvested area shrank. This is not always an efficiency gain, because production fell by more than 5% in 10 of these cases.
+
+- **More from less land (5 cases):** Grapes and wheat in Spain, and sugar beet in Germany, the Netherlands, and France. Production was stable or higher.
+- **Higher yield, less production (10 cases):** For example, sugar beet in Italy (production -90%) and wheat in Portugal (production -84%). These sectors shrank.
+
+Sugar beet in Portugal is not included, because FAOSTAT reports no harvested area after 2017.
+
 ## Methods
 
 - Data cleaning and interpolation of missing values within each country-crop-element group.
 - Weighted regional yield computed as the sum of production divided by the sum of area harvested. This approach ensures that larger producers contribute proportionally to the regional figure.
-- Three-year averages and rolling means to separate structural trends from year-to-year noise.
-- Visualisation with Seaborn (`relplot`, faceted scatter and line charts).
+- Comparison of area, yield, and production between two periods (averages of 1995-97 and 2022-24), repeated with five-year averages.
+- Linear trend of the yield gap with Newey-West standard errors, because neighbouring years are not independent.
+- Python functions in a small package with unit tests; the notebooks contain the analysis and the charts.
 
 ## Tools
 
@@ -91,8 +108,13 @@ FAO. 2026. *FAOSTAT Statistical Database*. Accessed 8 January 2026. https://www.
 
 ## Discussion: Implications for sustainable biomass production
 
-The findings indicate that the EU's productivity gains are unevenly distributed across crops. One crop (grapes) shows genuine convergence, which suggests that productivity-enhancing technology and practices have transferred southward effectively. In maize, the Southern producers already held a small lead in the 1990s and have extended it since about 2013. Conversely, two crops (wheat and sugar beet) show persistent gaps that are likely climatic in origin and unlikely to close through technology alone. Therefore, a sustainable EU biomass strategy should differentiate by crop. It should invest in Southern productivity for crops where convergence is achievable, and rely on regional specialisation where it is not.
+The findings indicate that the EU's productivity gains are unevenly distributed across crops and countries. Yield and area alone are not sufficient to assess land-use efficiency: in two thirds of the cases with a higher yield on less land, production fell by more than 5%. Therefore, a sustainable EU biomass strategy should differentiate by crop and consider production together with yield and area.
 
+The data show what has changed, but not why. The following reasons are possible, but they were not tested in this project:
+
+- **Sugar beet:** The EU sugar market reform of 2006 reduced the production quotas. Italy and Spain were among the four member states that gave up at least half of their quota (European Court of Auditors, 2010).
+- **Grapes:** Wines with a protected designation of origin or geographical indication have a maximum yield per hectare in their product specification (Regulation (EU) No 1308/2013, Article 94). Lower yields can therefore also be a choice for quality.
+- **Wheat:** Moore and Lobell (2015) attribute approximately 10% of the stagnation of European wheat and barley yields to climate trends and name changes in agricultural and environmental policies as likely further reasons.
 
 ## References
 
@@ -141,6 +163,18 @@ Pinke, Z., Decsi, B., Jámbor, A., Kardos, M. K., Kern, Z., Kozma, Z.,
 realignments in European grain production. *Scientific Reports*, *12*,
 7374. https://doi.org/10.1038/s41598-022-10670-6
 
+**On EU market rules for sugar and wine:**
+
+European Court of Auditors. (2010). *Has the reform of the sugar market
+achieved its main objectives?* (Special Report No 6/2010). Publications
+Office of the European Union.
+https://www.eca.europa.eu/lists/ecadocuments/sr10_06/sr10_06_en.pdf
+
+Regulation (EU) No 1308/2013 of the European Parliament and of the Council
+of 17 December 2013 establishing a common organisation of the markets in
+agricultural products. *Official Journal of the European Union*, L 347,
+671-854. https://eur-lex.europa.eu/eli/reg/2013/1308/oj/eng
+
 
 ## Limitations
 
@@ -173,14 +207,18 @@ while Italy, Spain, and Portugal were grouped as Southern producers.
 While this grouping reflects broad agro-climatic differences, it does not
 consider the considerable internal variability within each region.
 
-Lastly, Portugal's sugar beet data required special handling due to missing
-values from 2017 onward. While the missing values were addressed through
-interpolation during the cleaning phase, Portugal was excluded from the
-efficiency comparison for sugar beet to avoid misleading conclusions.
+In addition, the groups in the land-use comparison depend to some extent on
+the chosen years. With five-year averages, 3 of the 23 cases move to another
+group. The dataset also contains no trade data, so the analysis cannot show
+whether imports replaced the production that some countries lost.
+
+Lastly, FAOSTAT reports no harvested area for sugar beet in Portugal after
+2017. Portugal was therefore excluded from the land-use comparison for this
+crop.
 
 ## Tools and Acknowledgements
 
-AI assistance tools, including ChatGPT and Claude, were used for code review, visualization refinement, and documentation support; the research design, implementation decisions, and interpretation remain my own.
+AI assistance tools, including ChatGPT and Claude, were used for writing and reviewing code, testing, visualization refinement, and documentation. The research design is my own, and I am responsible for all decisions and interpretations.
 
 ## License
 
