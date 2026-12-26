@@ -16,7 +16,8 @@ Sustainable biomass production is essential for the EU Green Deal and the Europe
 
 ## Key Findings
 
-- **Convergence in grapes and maize:** The Southern producers have closed the yield gap with the North. In maize, Spain has overtaken the Northern average since around 2015.
+- **Convergence in grapes:** The Southern producers have closed the yield gap with the North.
+- **Widening Southern lead in maize:** The Southern producers were already slightly ahead in 1995-1999 (by approximately 0.3 t/ha on average), and their lead has grown to approximately 1.6 t/ha in 2015-2024. Spain has exceeded the Northern average in every year since 1996.
 - **Persistent divergence in sugar beet and wheat:** The Northern yields remain considerably higher, and the gap is structural rather than narrowing.
   
 **Efficiency gains differ across crops:**
@@ -81,7 +82,7 @@ FAO. 2026. *FAOSTAT Statistical Database*. Accessed 8 January 2026. https://www.
 
 ## Discussion: Implications for sustainable biomass production
 
-The findings indicate that the EU's productivity gains are unevenly distributed across crops. Two crops (grapes and maize) show genuine convergence, which suggests that productivity-enhancing technology and practices have transferred southward effectively. Conversely, two crops (wheat and sugar beet) show persistent gaps that are likely climatic in origin and unlikely to close through technology alone. Therefore, a sustainable EU biomass strategy should differentiate by crop. It should invest in Southern productivity for crops where convergence is achievable, and rely on regional specialisation where it is not.
+The findings indicate that the EU's productivity gains are unevenly distributed across crops. One crop (grapes) shows genuine convergence, which suggests that productivity-enhancing technology and practices have transferred southward effectively. In maize, the Southern producers already held a small lead in the 1990s and have extended it since about 2013. Conversely, two crops (wheat and sugar beet) show persistent gaps that are likely climatic in origin and unlikely to close through technology alone. Therefore, a sustainable EU biomass strategy should differentiate by crop. It should invest in Southern productivity for crops where convergence is achievable, and rely on regional specialisation where it is not.
 
 
 ## References
